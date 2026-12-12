@@ -1,0 +1,148 @@
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #faf7f2;
+    color: #403730;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.8;
+}
+
+.navigation {
+    background-color: #765849;
+    padding: 20px;
+    text-align: center;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+.header {
+    background-color: #e8d8cd;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    color: #765849;
+    font-size: 30px;
+}
+
+.header p {
+    font-size: 22px;
+}
+
+.content {
+    background-color: white;
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+a {
+    color: #765849;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+iframe {
+    max-width: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+.footer {
+    background-color: #e8d8cd;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .content {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .navigation a {
+        display: block;
+    }
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.gallery img,
+.gallery video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    border-radius: 12px;
+    background-color: #f2e8df;
+}
+
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.gallery img,
+.gallery video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    border-radius: 12px;
+    background-color: #f2e8df;
+}
+
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+

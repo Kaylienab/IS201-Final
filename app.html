@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Content Creator Studio</title>
+
+    <style>
+        body {
+            background-color: #f5eee6;
+            font-family: Arial, sans-serif;
+            color: #654b3c;
+            margin: 0;
+        }
+
+        header {
+            background-color: #795746;
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        nav {
+            text-align: center;
+            padding: 18px;
+        }
+
+        nav a {
+            color: #795746;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #d8c8ba;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #c9b5a5;
+            border-radius: 8px;
+            background-color: #faf6f2;
+            font-size: 16px;
+            color: #654b3c;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background-color: #795746;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #543b2e;
+        }
+
+        #result {
+            background-color: #f5eee6;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 10px;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>The Content Creator Studio</h1>
+        <p>Your next great content idea starts here.</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="scratch.html">Content Portfolio</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Content Idea Generator</h2>
+
+        <p>Choose your platform, niche, and content style to generate your next social media post!</p>
+
+        <label for="platform">Choose your platform:</label>
+        <select id="platform">
+            <option>TikTok</option>
+            <option>Instagram</option>
+            <option>YouTube</option>
+        </select>
+
+        <label for="niche">Choose your niche:</label>
+        <select id="niche">
+            <option>College Lifestyle</option>
+            <option>Fashion</option>
+            <option>Fitness</option>
+            <option>Beauty</option>
+            <option>Food</option>
+            <option>Travel</option>
+        </select>
+
+        <label for="style">Choose your content style:</label>
+        <select id="style">
+            <option>Day in the Life</option>
+            <option>Tutorial</option>
+            <option>GRWM</option>
+            <option>Storytime</option>
+            <option>Product Review</option>
+            <option>Vlog</option>
+        </select>
+
+        <button onclick="generateIdea()">
+            Generate Content Idea ✨
+        </button>
+
+        <div id="result" aria-live="polite">
+            Your content idea will appear here!
+        </div>
+
+        <button onclick="copyIdea()">
+            Copy My Idea
+        </button>
+
+    </div>
+
+    <footer>
+        Created by Kaylie Nabrotzky | IS 201
+    </footer>
+
+    <script>
+        let lastIndex = -1;
+
+        function generateIdea() {
+            const platform = document.getElementById("platform").value;
+            const niche = document.getElementById("niche").value;
+            const style = document.getElementById("style").value;
+
+            const ideas = [
+                "Share three things you wish you knew about " + niche + ".",
+                "Show your realistic daily routine related to " + niche + ".",
+                "Film an expectation versus reality video about " + niche + ".",
+                "Share your five favorite things related to " + niche + ".",
+                "Take your audience behind the scenes of your " + niche + " journey.",
+                "Try a popular trend related to " + niche + " and share your experience.",
+                "Share your biggest mistake and what you learned about " + niche + ".",
+                "Show a before and after transformation related to " + niche + "."
+            ];
+
+            const hooks = [
+                "Nobody talks about this enough...",
+                "Come along with me!",
+                "I wish I knew this sooner...",
+                "Here are my honest thoughts...",
+                "You need to try this!",
+                "Things I would do differently...",
+                "Let's see if this actually works.",
+                "Here is your sign to try something new!"
+            ];
+
+            const captions = [
+                "The little things make the biggest difference.",
+                "Keeping it real, always.",
+                "Romanticizing the everyday.",
+                "A little inspiration for your day.",
+                "Learning as I go!"
+            ];
+
+            let index;
+
+            do {
+                index = Math.floor(Math.random() * ideas.length);
+            } while (index === lastIndex);
+
+            lastIndex = index;
+
+            const hook = hooks[Math.floor(Math.random() * hooks.length)];
+            const caption = captions[Math.floor(Math.random() * captions.length)];
+
+            document.getElementById("result").textContent =
+                "YOUR CONTENT IDEA ✨\n\n" +
+                "Platform: " + platform + "\n" +
+                "Format: " + style + "\n\n" +
+                "Video Idea: " + ideas[index] + "\n\n" +
+                "Opening Hook: " + hook + "\n\n" +
+                "Caption: " + caption + "\n\n" +
+                "Hashtags: #ContentCreator #Lifestyle #" +
+                niche.replace(/\s/g, "") + " #" + platform;
+        }
+
+        async function copyIdea() {
+            const idea = document.getElementById("result").textContent;
+
+            if (lastIndex === -1) {
+                alert("Generate an idea first!");
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(idea);
+                alert("Your content idea has been copied!");
+            } catch (error) {
+                alert("Please highlight your idea and press Command + C to copy it.");
+            }
+        }
+    </script>
+
+</body>
+</html>
